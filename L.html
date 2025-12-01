@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Letter Envelope</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<!-- Romantic font -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    background: #f7f3ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+/* Envelope */
+.envelope {
+    width: 480px;
+    height: 320px;
+    background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e8 100%);
+    position: relative;
+    border: 3px solid #d4c5b9;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-family: 'Cormorant Garamond', serif;
+}
+.envelope:hover { 
+    transform: translateY(-8px) scale(1.03); 
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+}
+/* Envelope flap decoration */
+.envelope::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    background: linear-gradient(to bottom, #e8dfd5 0%, transparent 100%);
+    clip-path: polygon(0 0, 50% 45%, 100% 0);
+    border-bottom: 2px solid #d4c5b9;
+    opacity: 0.6;
+}
+.envelope::before {
+    content: "To Lesedi ♡";
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #4a3b2a;
+    z-index: 10;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+/* Decorative lines */
+.envelope-line {
+    position: absolute;
+    height: 2px;
+    background: #d4c5b9;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* Seal */
+.seal {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg, #dc143c 0%, #a01225 100%);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+    border: 3px solid rgba(255,255,255,0.3);
+    z-index: 20;
+}
+.envelope:hover .seal {
+    transform: translateX(-50%) scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(220, 20, 60, 0.5);
+}
+/* LETTER WRAPPER */
+.letter-container {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 620px; /* A4 width feel */
+    opacity: 0;
+    transition: all 0.8s ease;
+    max-height: 95vh;
+    overflow-y: auto;
+    padding-bottom: 30px;
+}
+.letter-open .letter-container {
+    top: 2%;
+    opacity: 1;
+}
+/* LETTER PAPER */
+.letter {
+    background: url('https://upload.wikimedia.org/wikipedia/commons/5/5b/Old_parchment_paper_texture.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #4a3b2a;
+    padding: 45px 55px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    border: 1px solid #d4c1a8;
+    opacity: 0;
+    transform: scale(0.95);
+    animation: popLetter 0.8s ease forwards;
+}
+@keyframes popLetter {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+<body>
+<div id="wrapper">
+  <!-- Envelope -->
+  <div class="envelope" id="envelope">
+    <div class="seal">❤</div>
+  </div>
+  <!-- Letter -->
+  <div class="letter-container" id="letterBox">
+    <div class="letter">
+      <h3 class="text-center mb-4">My Vows</h3>
+      <p>
+        My dearest Sese(Ma'am),<br><br>
+        Today, I don't just promise you tomorrow — I promise you a lifetime.<br>
+        Fifty years. Sixty. However many we're blessed with, and then some.<br><br>
+        I vow to love you through every season:<br>
+        • Through the easy moments and the difficult times.<br>
+        • Through the days when we're young and restless, and the years when we're gray and still.<br>
+        • Through the laughter that makes our sides ache and the tears we'll wipe away together.<br>
+        • Through every dream we chase and every challenge we face.<br><br>
+        I promise to grow old with you — not just beside you, but with you.<br>
+        To hold your hand at 30, at 50, at 80, and feel the same flutter I feel today.<br>
+        To build a life so rich in love that our grandchildren will feel it in the walls of our home.<br><br>
+        You are my forever person. My best decision. My favourite hello and my hardest goodbye.<br>
+        I choose you today, and I will choose you every day for the next fifty years and beyond.<br><br>
+        Here's to a love that lasts longer than we can imagine, and a life that's as beautiful as you are.<br>
+		I would love for you to be my girlfiend and long may it continue until o le mmaMo...<br><br>
+		I LOVE you too much, Lesedi Senosi. O star, my bestest of friends, and thank you for being in my life.<br><br>
+		Will you be my girlfriend?<br><br>
+        Yours, for all my days.
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+const envelope = document.getElementById('envelope');
+const wrapper = document.getElementById('wrapper');
+envelope.addEventListener('click', () => {
+    wrapper.classList.add('letter-open');
+    envelope.style.opacity = '0';
+    setTimeout(() => envelope.style.display = 'none', 500);
+});
+</script>
+</body>
+</html>
